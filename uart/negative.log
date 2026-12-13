@@ -1,0 +1,4 @@
+Icarus Verilog version 13.0 (stable) (v13_0)
+Icarus Verilog runtime version 13.0 (stable) (v13_0)
+FATAL: tb.sv:43: Byte mismatch. Expected ff, got 00
+       Time: 91371000  Scope: tb

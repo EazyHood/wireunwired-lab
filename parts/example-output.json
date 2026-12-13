@@ -1,0 +1,35 @@
+{
+  "row_count": 3,
+  "issues": [
+    {
+      "row": 3,
+      "severity": "warning",
+      "code": "REPEATED_MPN",
+      "message": "Part also on row 2. Verify separate placements."
+    },
+    {
+      "row": 3,
+      "severity": "error",
+      "code": "DUPLICATE_REFERENCE",
+      "message": "Repeated placements: 1. First recorded on row 2."
+    },
+    {
+      "row": 4,
+      "severity": "error",
+      "code": "MISSING_MPN",
+      "message": "Provide a manufacturer part number."
+    },
+    {
+      "row": 4,
+      "severity": "warning",
+      "code": "MISSING_MANUFACTURER",
+      "message": "Manufacturer is blank. Check the source line."
+    },
+    {
+      "row": 4,
+      "severity": "error",
+      "code": "INVALID_QUANTITY",
+      "message": "Use a positive whole number of parts."
+    }
+  ]
+}

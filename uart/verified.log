@@ -1,0 +1,10 @@
+Icarus Verilog version 13.0 (stable) (v13_0)
+Icarus Verilog runtime version 13.0 (stable) (v13_0)
+Directed 00 55 AA FF  | start offsets 1 7 12 19 ns
+Adjacent frames       | bad stop, persistent low and recovery
+Line faults           | four rejected glitches, mid-byte reset and restart
+Sweep 97.5% baud      | 256 values plus 4 stop faults
+Sweep 100.0% baud      | 256 values plus 4 stop faults
+Sweep 102.5% baud      | 256 values plus 4 stop faults
+PASS  valid=777 framing=13 rejected_glitches=4
+tb.sv:148: $finish called at 69476262110 (1ps)

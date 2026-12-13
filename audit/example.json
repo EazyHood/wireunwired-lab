@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {"case_id":"driver","rows":[{"refs":"U7","quantity":1,"mpn":"DRV-74"}]},
+    {"case_id":"pair","rows":[{"refs":"Q9,, Q10","quantity":1,"mpn":"SW-45"}]},
+    {"case_id":"spare","rows":[{"refs":" , ","quantity":1,"mpn":"C-2"}]},
+    {"case_id":"unidentified","rows":[{"refs":"J6","quantity":1,"mpn":"   "}]},
+    {"case_id":"header","rows":[{"refs":"P14","quantity":0,"mpn":"HDR-2"}]},
+    {"case_id":"mixed","rows":[
+      {"refs":"C1, C2","quantity":2,"mpn":"C-2"},
+      {"refs":"C2,C5,C6","quantity":3,"mpn":"C-2"},
+      {"refs":"C4","quantity":1,"mpn":""}
+    ]}
+  ]
+}

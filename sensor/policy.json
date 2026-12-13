@@ -1,0 +1,4 @@
+{
+  "KILN,1": {"unit":"C", "min":-40, "max":160, "max_gap_seconds":90},
+  "AIR": {"unit":"bar", "min":0, "max":12.5, "max_gap_seconds":120}
+}

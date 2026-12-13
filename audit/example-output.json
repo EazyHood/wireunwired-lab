@@ -1,0 +1,41 @@
+{
+  "benchmark_answers": [
+    {
+      "case_id": "driver",
+      "issues": []
+    },
+    {
+      "case_id": "pair",
+      "issues": [
+        "quantity_mismatch"
+      ]
+    },
+    {
+      "case_id": "spare",
+      "issues": [
+        "missing_reference",
+        "quantity_mismatch"
+      ]
+    },
+    {
+      "case_id": "unidentified",
+      "issues": [
+        "missing_mpn"
+      ]
+    },
+    {
+      "case_id": "header",
+      "issues": [
+        "invalid_quantity",
+        "quantity_mismatch"
+      ]
+    },
+    {
+      "case_id": "mixed",
+      "issues": [
+        "duplicate_reference",
+        "missing_mpn"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "row_count": 8,
+  "issues": [
+    {
+      "row": 4,
+      "severity": "error",
+      "code": "OUT_OF_RANGE",
+      "message": "Expected a value in [-40, 160]."
+    },
+    {
+      "row": 4,
+      "severity": "warning",
+      "code": "STALE_GAP",
+      "message": "Gap of 95 s exceeds 90 s."
+    },
+    {
+      "row": 5,
+      "severity": "warning",
+      "code": "BAD_QUALITY",
+      "message": "Source flagged this reading as UNCERTAIN."
+    },
+    {
+      "row": 5,
+      "severity": "error",
+      "code": "DUPLICATE_TIMESTAMP",
+      "message": "First occurrence at row 4."
+    },
+    {
+      "row": 6,
+      "severity": "error",
+      "code": "UNIT_MISMATCH",
+      "message": "Expected unit bar."
+    },
+    {
+      "row": 6,
+      "severity": "warning",
+      "code": "BAD_QUALITY",
+      "message": "Source flagged this reading as BAD."
+    },
+    {
+      "row": 7,
+      "severity": "warning",
+      "code": "OUT_OF_ORDER",
+      "message": "Reading is 6 s behind the latest event."
+    },
+    {
+      "row": 8,
+      "severity": "error",
+      "code": "INVALID_VALUE",
+      "message": "Reading must be a finite decimal number."
+    },
+    {
+      "row": 9,
+      "severity": "error",
+      "code": "INVALID_TIMESTAMP",
+      "message": "Expected a real UTC second as YYYY-MM-DDTHH:MM:SSZ."
+    },
+    {
+      "row": 9,
+      "severity": "error",
+      "code": "UNKNOWN_SENSOR",
+      "message": "Sensor ID has no configured policy."
+    },
+    {
+      "row": 9,
+      "severity": "error",
+      "code": "BAD_QUALITY",
+      "message": "Expected GOOD, BAD or UNCERTAIN."
+    }
+  ]
+}
