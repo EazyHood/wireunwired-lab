@@ -10,6 +10,12 @@ node parts/test.mjs
 
 For a native stdin-to-stdout CLI, use `rustc --edition=2021 -O parts/parts.rs -o parts-cli`, then `./parts-cli < parts/example.csv` on a Unix shell. The native and Wasm entry points share the same report generator.
 
+## Offline Python review
+
+Run `python parts/read.py parts/example.csv` from the repository root with Python 3.12. The output matches [the sample report](example-output.json). To read stdin, use `python parts/read.py -`. Run `python -m unittest tests.test_parts -v` for ten tests, including 5,001 records, the full [alias list](aliases.json), reordered headers, escaped quotes and a subprocess check of invalid UTF-8. Only the Python standard library is used.
+
+This second implementation uses Python's strict CSV reader. It probes the three possible separators, scores their first nonempty record by distinct recognized fields and keeps the most specific header. The remaining records are consumed in input order. A successful report exits 0, including reports that contain findings. Unreadable input, invalid UTF-8, an unrecognized header and broken CSV quoting exit 2 without partial JSON. Blank physical lines are skipped. For non-ASCII identifiers, Python uses Unicode uppercase while the Wasm parser folds ASCII only. Both readers retain the input text, distinct part numbers, distinct placements and findings in memory. Neither evaluates formulas or expands reference ranges.
+
 ## Reading a report
 
 In the [three-line example](example.csv), row 3 repeats the part in row 2 and places one reference twice across the two lines. Separate placements of the same part are possible. The parser emits a warning for the part and an error for the conflicting placement. Row 4 needs a part number, manufacturer and valid quantity. See [the output](example-output.json).
