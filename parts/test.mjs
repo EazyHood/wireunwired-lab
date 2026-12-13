@@ -5,12 +5,14 @@ assert(file.length < 262145);
 const mod = new WebAssembly.Module(file);
 assert.deepEqual(WebAssembly.Module.imports(mod), []);
 const {memory,solve} = new WebAssembly.Instance(mod).exports;
-assert(memory.buffer.byteLength >= 2 * 65536);
+assert.equal(memory.buffer.byteLength, 2 * 65536);
 assert.equal(solve.length,4);
 const decode = new TextDecoder('utf-8',{fatal:true});
 let runs=0;
 function run(src,start=1024,dest=65536){
   const data = new TextEncoder().encode(src);
+  const need=Math.max(dest+4096,start+data.length);
+  if(need>memory.buffer.byteLength)memory.grow(Math.ceil((need-memory.buffer.byteLength)/65536));
   new Uint8Array(memory.buffer).set(data,start);
   const n=solve(start,data.length,dest,512000);
   assert(n>0 && n<=512000,'invalid response length '+n);
@@ -23,7 +25,6 @@ function run(src,start=1024,dest=65536){
   runs++;
   return [result.row_count, result.issues.map(x=>[x.row,x.severity,x.code])];
 }
-const ok=['Part #','MFR','Qty','Ref Des','Details'];
 const sample = 'manufacturer,manufacturer part number,qty,refs\r\n"West, Inc.",T3,2,"D1,D2"\r\n"North ""B""",T3,1,D2\nA,,0,Y9\nB,XYZ,2\n';
 const oracle=[4,[[3,'warning','REPEATED_MPN'],[3,'error','DUPLICATE_REFERENCE'],
                  [4,'error','MISSING_MPN'],[4,'error','INVALID_QUANTITY'],
@@ -51,5 +52,5 @@ assert.equal(solve(0,0,1000,3),0);
 assert.equal(solve(-1,10,50,60),0);
 for(let i=0;i<100;i++)assert.deepEqual(run(sample),oracle);
 const bulk=Array.from({length:5000},(_,i)=>['U'+i,'Co',1,'J'+i].join(',')).join('\n');
-assert.deepEqual(run('MPN,MFR,qty,ref\n'+bulk,1024,270000),[5000,[]]);
+assert.deepEqual(run('MPN,MFR,qty,ref\n'+bulk,150000,270000),[5000,[]]);
 console.log('ok',runs,'reports, 5000-row stress test, zero imports, short-output and bounds checks');

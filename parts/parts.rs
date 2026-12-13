@@ -1,6 +1,8 @@
 //! A small, deterministic parts-list reader. No imports, files or network access.
 use std::collections::BTreeMap;
 use std::fmt::Write;
+#[cfg(target_arch = "wasm32")]
+mod scratch;
 
 const ALIASES: [&[&str]; 4] = [
     &[
@@ -291,10 +293,15 @@ fn main() {
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn solve(input: usize, len: usize, output: usize, capacity: usize) -> i32 {
-    // Host I/O occupies the low end of linear memory, below the reserved stack.
-    // Copy input before emitting a byte to support overlapping host buffers.
-    const IO_END: usize = 3 * 1024 * 1024;
-    if input.saturating_add(len) > IO_END || output > IO_END {
+    scratch::reset();
+    // The lower 80 KiB are reserved for host buffers. If a host provides
+    // extra memory, buffers above the first two pages are acceptable too.
+    let mem = scratch::host_limit();
+    let fits = |offset: usize, size: usize| {
+        let end = offset.saturating_add(size);
+        end <= 80 * 1024 || (offset >= 131072 && end <= mem)
+    };
+    if !fits(input, len) || !fits(output, 0) {
         return 0;
     }
     let mut src = Vec::with_capacity(len);
@@ -306,7 +313,7 @@ pub extern "C" fn solve(input: usize, len: usize, output: usize, capacity: usize
         return 0;
     };
     let data = report(text);
-    if data.len() > capacity || output.saturating_add(data.len()) > IO_END {
+    if data.len() > capacity || !fits(output, data.len()) {
         return 0;
     }
     for (at, b) in data.bytes().enumerate() {
